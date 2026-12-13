@@ -1,4 +1,4 @@
-"""Run lightweight portfolio integrity checks without retraining models."""
+"""Check saved notebooks, model files and sample predictions."""
 
 import json
 from pathlib import Path

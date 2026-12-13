@@ -274,7 +274,7 @@ def monitor_batch(
     target_column: str = "Class",
     thresholds: MonitoringThresholds | None = None,
 ) -> dict[str, Any]:
-    """Monitor one production-like batch against the saved reference profile."""
+    """Compare one transaction batch with the saved reference profile."""
 
     active_thresholds = thresholds or MonitoringThresholds()
     if reference_profile.get("model_name") != predictor.model_name:

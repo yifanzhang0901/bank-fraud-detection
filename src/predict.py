@@ -1,4 +1,4 @@
-"""Production-style prediction interface for the locked fraud model."""
+"""Prediction interface for the saved fraud model."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -113,7 +113,7 @@ class FraudPredictor:
 
     @property
     def model_name(self) -> str:
-        """Return the locked portfolio model name."""
+        """Return the saved model name."""
 
         return str(self.feature_contract["model"])
 

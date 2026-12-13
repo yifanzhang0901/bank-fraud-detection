@@ -1,4 +1,4 @@
-"""Portfolio Streamlit application for fraud-risk model inference."""
+"""Streamlit interface for the saved fraud classifier."""
 
 from io import BytesIO
 from pathlib import Path
@@ -25,7 +25,7 @@ from src import InputValidationError, load_default_predictor
 
 
 st.set_page_config(
-    page_title="Fraud Risk Review Console",
+    page_title="Credit Card Fraud Detection",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -112,18 +112,16 @@ def render_local_explanation(transaction: dict) -> None:
         "Red increases the score; blue decreases it. V1–V28 are anonymized PCA "
         "components and must not be assigned unsupported business meanings."
     )
-    st.caption("红色提高风险分数，蓝色降低风险分数；V1–V28 是匿名 PCA 主成分。")
 
 
 def render_single_transaction() -> None:
     """Render the single-transaction scoring workflow."""
 
-    st.subheader("Single transaction · 单笔交易")
+    st.subheader("Single transaction")
     st.write(
         "Enter the raw transaction fields. The application derives `Time_hours` and "
         "`is_zero_amount` using the same locked inference contract used in evaluation."
     )
-    st.caption("输入原始交易字段；应用会按照最终模型契约自动生成衍生特征。")
 
     with st.form("single_transaction_form"):
         primary_left, primary_right = st.columns(2)
@@ -144,7 +142,7 @@ def render_single_transaction() -> None:
                 format="%.2f",
             )
 
-        with st.expander("PCA components V1–V28 · PCA 主成分", expanded=False):
+        with st.expander("PCA components V1–V28", expanded=False):
             component_columns = st.columns(4)
             component_values = {}
             for index in range(1, 29):
@@ -158,7 +156,7 @@ def render_single_transaction() -> None:
                     )
 
         submitted = st.form_submit_button(
-            "Evaluate transaction · 评估交易",
+            "Evaluate transaction",
             type="primary",
             width="stretch",
         )
@@ -184,9 +182,9 @@ def render_single_transaction() -> None:
 
     risk_class = f"risk-{result['risk_level'].lower()}"
     decision_text = (
-        "Flagged for manual review · 建议人工审核"
+        "Flagged for manual review"
         if result["requires_review"]
-        else "Below the review threshold · 低于审核阈值"
+        else "Below the review threshold"
     )
     st.markdown(
         f'<div class="{risk_class}">{result["risk_level"]} risk — {decision_text}</div>',
@@ -197,7 +195,7 @@ def render_single_transaction() -> None:
         "automatic payment-rejection decision."
     )
 
-    with st.expander("Explain this score · 解释该分数", expanded=True):
+    with st.expander("Explain this score", expanded=True):
         try:
             render_local_explanation(transaction)
         except Exception as error:
@@ -207,16 +205,15 @@ def render_single_transaction() -> None:
 def render_batch_scoring() -> None:
     """Render CSV upload, batch scoring, and result download."""
 
-    st.subheader("Batch CSV scoring · CSV 批量评分")
+    st.subheader("Batch CSV scoring")
     st.write(
         "Upload raw transaction rows containing `Time`, `V1`–`V28`, and `Amount`. "
         "Additional metadata columns are preserved, but reserved prediction columns are rejected."
     )
-    st.caption("上传原始字段；其他业务标识列会保留，模型输出列名不能预先存在。")
 
     template = build_csv_template()
     st.download_button(
-        "Download input template · 下载输入模板",
+        "Download input template",
         data=dataframe_to_csv_bytes(template),
         file_name="fraud_scoring_template.csv",
         mime="text/csv",
@@ -270,13 +267,12 @@ def render_batch_scoring() -> None:
     st.dataframe(preview, width="stretch", hide_index=True)
     st.caption(
         "Download the model-flagged review queue for investigation, or retain the "
-        "complete scored batch for audit and threshold analysis. · "
-        "优先下载模型标记的待审核交易；全量评分结果用于审计和阈值分析。"
+        "complete scored batch for audit and threshold analysis."
     )
     review_download, all_download = st.columns(2)
     with review_download:
         st.download_button(
-            f"Download review queue ({len(review_queue):,}) · 下载待审核交易",
+            f"Download review queue ({len(review_queue):,})",
             data=dataframe_to_csv_bytes(review_queue),
             file_name="fraud_review_queue.csv",
             mime="text/csv",
@@ -286,7 +282,7 @@ def render_batch_scoring() -> None:
         )
     with all_download:
         st.download_button(
-            f"Download all scored results ({len(scored):,}) · 下载全部评分结果",
+            f"Download all scored results ({len(scored):,})",
             data=dataframe_to_csv_bytes(scored),
             file_name="fraud_scored_transactions.csv",
             mime="text/csv",
@@ -299,15 +295,14 @@ def render_model_card() -> None:
 
     predictor = get_predictor()
     metrics = predictor.final_metadata["test_metrics"]
-    st.subheader("Model card · 模型说明")
+    st.subheader("Model card")
     st.write(
         "The deployed artifact is the model selected and thresholded on validation data "
         "before the held-out test set was accessed."
     )
-    st.caption("模型和阈值在查看最终测试集之前已经通过验证集锁定。")
 
     columns = st.columns(5)
-    columns[0].metric("PR-AUC", f"{metrics['PR_AUC']:.4f}")
+    columns[0].metric("Average precision", f"{metrics['PR_AUC']:.4f}")
     columns[1].metric("Precision", f"{metrics['Precision']:.2%}")
     columns[2].metric("Recall", f"{metrics['Recall']:.2%}")
     columns[3].metric("F1", f"{metrics['F1']:.4f}")
@@ -338,7 +333,7 @@ def render_sidebar() -> None:
     predictor = get_predictor()
     with st.sidebar:
         st.markdown("### Model status")
-        st.success("Verified and locked")
+        st.success("Model loaded")
         st.write(f"**Model:** {predictor.model_name}")
         st.write(f"**Threshold:** {predictor.threshold:.6f}")
         st.divider()
@@ -347,7 +342,7 @@ def render_sidebar() -> None:
         st.markdown("### Not intended for")
         st.write("Automatic payment rejection or real banking decisions.")
         st.divider()
-        st.caption("Portfolio demonstration using the public ULB credit-card dataset.")
+        st.caption("Offline experiment using the public ULB credit-card dataset.")
 
 
 def main() -> None:
@@ -356,8 +351,8 @@ def main() -> None:
     st.markdown(
         """
         <div class="hero">
-            <h1>Fraud Risk Review Console</h1>
-            <p>Verified model inference, batch triage, and local explanations · 欺诈风险评分与审核辅助</p>
+            <h1>Credit Card Fraud Detection</h1>
+            <p>Transaction scoring, batch results and feature contributions</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -365,9 +360,9 @@ def main() -> None:
     render_sidebar()
     single_tab, batch_tab, model_tab = st.tabs(
         [
-            "Single transaction · 单笔交易",
-            "Batch scoring · 批量评分",
-            "Model card · 模型说明",
+            "Single transaction",
+            "Batch scoring",
+            "Model card",
         ]
     )
     with single_tab:

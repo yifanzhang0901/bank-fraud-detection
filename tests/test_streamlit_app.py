@@ -1,4 +1,4 @@
-"""Smoke tests for the Streamlit portfolio application."""
+"""Smoke tests for the Streamlit application."""
 
 from pathlib import Path
 

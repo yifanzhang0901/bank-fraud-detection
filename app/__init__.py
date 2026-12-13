@@ -1,1 +1,1 @@
-"""Streamlit application package for the fraud-detection portfolio."""
+"""Streamlit application for credit-card fraud scoring."""
