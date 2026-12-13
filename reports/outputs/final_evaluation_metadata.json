@@ -1,0 +1,157 @@
+{
+  "stage": "final_model_selection_and_test_evaluation",
+  "evaluation_status": "complete_and_locked",
+  "test_data_used": true,
+  "test_results_used_for_tuning": false,
+  "decision_lock": {
+    "decision_status": "locked_before_test_access",
+    "validation_sha256": "abe2dc418c496c7921b4a3c5112780f558f515de529b189f9c28f98ae13129f2",
+    "selected_model": "RF depth=10, leaf=20",
+    "selected_family": "Random Forest",
+    "selected_model_sha256": "7d75586bc320e7303b469e0b082d1fb50f38fb3336c8d91685a3e22be777143b",
+    "selected_features": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6",
+      "V7",
+      "V8",
+      "V9",
+      "V10",
+      "V11",
+      "V12",
+      "V13",
+      "V14",
+      "V15",
+      "V16",
+      "V17",
+      "V18",
+      "V19",
+      "V20",
+      "V21",
+      "V22",
+      "V23",
+      "V24",
+      "V25",
+      "V26",
+      "V27",
+      "V28",
+      "Time_hours",
+      "Amount",
+      "is_zero_amount"
+    ],
+    "selected_threshold": 0.21980324031529788,
+    "policy": {
+      "minimum_validation_recall": 0.8,
+      "maximum_validation_review_rate": 0.005,
+      "optimization_target": "maximize precision",
+      "tie_breakers": [
+        "lower review rate",
+        "higher model PR_AUC"
+      ]
+    },
+    "validation_operating_point": {
+      "Threshold": 0.21980324031529788,
+      "PR_AUC": 0.7640921403220795,
+      "Precision": 0.46464646464646464,
+      "Recall": 0.8070175438596491,
+      "F1": 0.5897435897435898,
+      "Review_rate": 0.0017446471054718478,
+      "Alerts": 99,
+      "TP": 46,
+      "FP": 53,
+      "FN": 11,
+      "TN": 56635
+    },
+    "locked_at_utc": "2026-10-03T14:39:56.017948+00:00"
+  },
+  "final_model_path": "models\\final_fraud_model.joblib",
+  "final_model_sha256": "f5448276746f92e0e74fb5637b79eb9c5b832cc4a9b2c8ee1d04b8639a5d7514",
+  "feature_contract_path": "reports\\outputs\\final_feature_contract.json",
+  "train_sha256": "7ba42461a74e2ea39bc1efcf880ed375a0e7f5bb1aa89f2217dae8db241e60ea",
+  "validation_sha256": "abe2dc418c496c7921b4a3c5112780f558f515de529b189f9c28f98ae13129f2",
+  "test_sha256": "eab69362f76909c740d3fa9127c36703a1d144a5d3e04a09d53827137d48c594",
+  "test_metrics": {
+    "Model": "RF depth=10, leaf=20",
+    "Threshold": 0.21980324031529785,
+    "PR_AUC": 0.8002481578353831,
+    "ROC_AUC": 0.9870586504418026,
+    "Precision": 0.5217391304347826,
+    "Recall": 0.8108108108108109,
+    "F1": 0.6349206349206349,
+    "Review_rate": 0.0020265745603214322,
+    "Alerts": 115,
+    "TP": 60,
+    "FP": 55,
+    "FN": 14,
+    "TN": 56617
+  },
+  "test_bootstrap_intervals": [
+    {
+      "Metric": "PR_AUC",
+      "Point_estimate": 0.8002481578353831,
+      "CI_lower": 0.7146921277450291,
+      "CI_upper": 0.8839408540566054,
+      "Bootstrap_repeats": 200
+    },
+    {
+      "Metric": "Precision",
+      "Point_estimate": 0.5217391304347826,
+      "CI_lower": 0.4633822985957132,
+      "CI_upper": 0.5925647991449186,
+      "Bootstrap_repeats": 200
+    },
+    {
+      "Metric": "Recall",
+      "Point_estimate": 0.8108108108108109,
+      "CI_lower": 0.7162162162162162,
+      "CI_upper": 0.8918918918918919,
+      "Bootstrap_repeats": 200
+    },
+    {
+      "Metric": "F1",
+      "Point_estimate": 0.6349206349206349,
+      "CI_lower": 0.5758412412739966,
+      "CI_upper": 0.6948240423544068,
+      "Bootstrap_repeats": 200
+    }
+  ],
+  "temporal_stability_diagnostic": [
+    {
+      "Metric": "PR_AUC",
+      "Q1_Q3_mean": 0.8673804589183675,
+      "Q4": 0.5365802747479651,
+      "Absolute_change": -0.33080018417040236,
+      "Relative_change": -0.3813784144767495,
+      "Alert_threshold": -0.15,
+      "Monitoring_alert": true
+    },
+    {
+      "Metric": "Precision",
+      "Q1_Q3_mean": 0.5646591970121382,
+      "Q4": 0.2727272727272727,
+      "Absolute_change": -0.2919319242848655,
+      "Relative_change": -0.5170055244466158,
+      "Alert_threshold": -0.1,
+      "Monitoring_alert": true
+    },
+    {
+      "Metric": "Recall",
+      "Q1_Q3_mean": 0.8727272727272727,
+      "Q4": 0.5454545454545454,
+      "Absolute_change": -0.32727272727272727,
+      "Relative_change": -0.375,
+      "Alert_threshold": -0.1,
+      "Monitoring_alert": true
+    }
+  ],
+  "environment": {
+    "python": "3.11.16",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.1"
+  },
+  "completed_at_utc": "2026-10-04T11:28:21.423452+00:00"
+}

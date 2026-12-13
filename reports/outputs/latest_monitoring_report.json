@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-10-04T11:34:14.529215+00:00",
+  "overall_status": "PASS",
+  "model_name": "RF depth=10, leaf=20",
+  "decision_threshold": 0.21980324031529785,
+  "thresholds": {
+    "psi_warning": 0.1,
+    "psi_alert": 0.2,
+    "relative_review_rate_warning": 0.5,
+    "absolute_review_rate_warning": 0.001,
+    "relative_pr_auc_drop_alert": 0.15,
+    "relative_precision_drop_alert": 0.1,
+    "relative_recall_drop_alert": 0.1
+  },
+  "data_quality": {
+    "rows": 56746,
+    "columns": 34,
+    "missing_required_columns": [],
+    "duplicate_columns": [],
+    "extra_columns": [
+      "Time_hours",
+      "log_amount",
+      "is_zero_amount",
+      "Class"
+    ],
+    "missing_required_cells": 0,
+    "duplicate_rows": 0,
+    "passed": true
+  },
+  "time_coverage": {
+    "minimum_seconds": 145234.0,
+    "maximum_seconds": 172792.0,
+    "span_hours": 7.655,
+    "note": "Absolute elapsed time is reported but excluded from PSI because later chronological batches must move forward."
+  },
+  "feature_drift": [
+    {
+      "feature": "Amount",
+      "psi": 0.041007951574059294,
+      "status": "PASS"
+    },
+    {
+      "feature": "V2",
+      "psi": 0.024748141604246633,
+      "status": "PASS"
+    },
+    {
+      "feature": "V21",
+      "psi": 0.02216824850702051,
+      "status": "PASS"
+    },
+    {
+      "feature": "V22",
+      "psi": 0.016567760986799997,
+      "status": "PASS"
+    },
+    {
+      "feature": "V25",
+      "psi": 0.015433577866036103,
+      "status": "PASS"
+    },
+    {
+      "feature": "V26",
+      "psi": 0.015395960934406155,
+      "status": "PASS"
+    },
+    {
+      "feature": "V4",
+      "psi": 0.014372958828312302,
+      "status": "PASS"
+    },
+    {
+      "feature": "V16",
+      "psi": 0.014325007448586911,
+      "status": "PASS"
+    },
+    {
+      "feature": "V12",
+      "psi": 0.011826920185918572,
+      "status": "PASS"
+    },
+    {
+      "feature": "V10",
+      "psi": 0.01148794921150937,
+      "status": "PASS"
+    },
+    {
+      "feature": "V1",
+      "psi": 0.010221445100196853,
+      "status": "PASS"
+    },
+    {
+      "feature": "V19",
+      "psi": 0.009616666398036969,
+      "status": "PASS"
+    },
+    {
+      "feature": "V20",
+      "psi": 0.009142343978654769,
+      "status": "PASS"
+    },
+    {
+      "feature": "V23",
+      "psi": 0.009105742041302396,
+      "status": "PASS"
+    },
+    {
+      "feature": "V7",
+      "psi": 0.008889522599635618,
+      "status": "PASS"
+    },
+    {
+      "feature": "V8",
+      "psi": 0.008444631408799504,
+      "status": "PASS"
+    },
+    {
+      "feature": "V18",
+      "psi": 0.008419183626188419,
+      "status": "PASS"
+    },
+    {
+      "feature": "V6",
+      "psi": 0.008030473384475862,
+      "status": "PASS"
+    },
+    {
+      "feature": "V9",
+      "psi": 0.007993417520326476,
+      "status": "PASS"
+    },
+    {
+      "feature": "V13",
+      "psi": 0.006242829021337841,
+      "status": "PASS"
+    },
+    {
+      "feature": "V27",
+      "psi": 0.004744982614675573,
+      "status": "PASS"
+    },
+    {
+      "feature": "V24",
+      "psi": 0.004618015808695665,
+      "status": "PASS"
+    },
+    {
+      "feature": "V5",
+      "psi": 0.004448592507923892,
+      "status": "PASS"
+    },
+    {
+      "feature": "V14",
+      "psi": 0.0042743762537668754,
+      "status": "PASS"
+    },
+    {
+      "feature": "V11",
+      "psi": 0.003374340392610937,
+      "status": "PASS"
+    },
+    {
+      "feature": "V28",
+      "psi": 0.00313064527697889,
+      "status": "PASS"
+    },
+    {
+      "feature": "V3",
+      "psi": 0.0027781354004280945,
+      "status": "PASS"
+    },
+    {
+      "feature": "V17",
+      "psi": 0.002561904018068574,
+      "status": "PASS"
+    },
+    {
+      "feature": "V15",
+      "psi": 0.002099756045922195,
+      "status": "PASS"
+    },
+    {
+      "feature": "is_zero_amount",
+      "psi": 0.001754003807486359,
+      "status": "PASS"
+    }
+  ],
+  "score_drift": {
+    "psi": 0.006332748093688764,
+    "status": "PASS"
+  },
+  "review_rate": {
+    "reference": 0.0017446471054718478,
+    "current": 0.0020265745603214322,
+    "absolute_change": 0.0002819274548495844,
+    "relative_change": 0.16159569116605724
+  },
+  "performance": {
+    "status": "AVAILABLE",
+    "labeled_rows": 56746,
+    "positive_labels": 74,
+    "PR_AUC": 0.8002481578353831,
+    "Precision": 0.5217391304347826,
+    "Recall": 0.8108108108108109,
+    "PR_AUC_relative_change": 0.04731892347179896,
+    "Precision_relative_change": 0.12287334593572777,
+    "Recall_relative_change": 0.004700352526439595
+  },
+  "alerts": []
+}
