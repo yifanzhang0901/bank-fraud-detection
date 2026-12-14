@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+*.py[cod]
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and generated outputs
+data/raw/*
+!data/raw/README.md
+data/processed/*
+*.parquet
+*.pkl
+models/*.joblib
+!models/final_fraud_model.joblib
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+
+
+# Local reports, review copies and upload bundles
+output/
+outputs/
+tmp/
+release/
